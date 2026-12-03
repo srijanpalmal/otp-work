@@ -1,0 +1,526 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OTP Work By Srijan Admin</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #072217, #040b08 65%, #020504);
+            color: #e2f5ec;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 460px;
+            background: #0c1f17;
+            border: 1px solid #10b981;
+            border-radius: 18px;
+            padding: 22px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.85);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 18px;
+            border-bottom: 1px solid rgba(16, 185, 129, 0.3);
+            padding-bottom: 12px;
+        }
+
+        .header h1 {
+            font-size: 19px;
+            font-weight: 700;
+            color: #34d399;
+            text-transform: uppercase;
+        }
+
+        .header p {
+            font-size: 12px;
+            color: #86efac;
+            margin-top: 4px;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 6px;
+            color: #a7f3d0;
+            font-weight: 600;
+        }
+
+        input[type="text"],
+        input[type="number"] {
+            width: 100%;
+            padding: 11px 13px;
+            background: #040d09;
+            border: 1px solid #10b981;
+            border-radius: 10px;
+            color: #ffffff;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .file-upload-box {
+            background: #040d09;
+            border: 1px dashed #34d399;
+            border-radius: 10px;
+            padding: 11px;
+            text-align: center;
+        }
+
+        input[type="file"] {
+            width: 100%;
+            font-size: 12px;
+            color: #a7f3d0;
+        }
+
+        .preview-wrap {
+            margin-top: 10px;
+            display: none;
+            text-align: center;
+        }
+
+        .preview-wrap img {
+            max-width: 120px;
+            max-height: 120px;
+            border-radius: 8px;
+            border: 1px solid #10b981;
+            background: #ffffff;
+            padding: 3px;
+        }
+
+        .live-calc {
+            background: rgba(16, 185, 129, 0.14);
+            border: 1px dashed #34d399;
+            padding: 12px 14px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .live-calc span {
+            font-size: 13px;
+            color: #a7f3d0;
+        }
+
+        .live-calc strong {
+            font-size: 19px;
+            color: #34d399;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+
+        .btn-generate {
+            background: #059669;
+            color: #ffffff;
+        }
+
+        #bill-section {
+            display: none;
+            margin-top: 20px;
+        }
+
+        /* Plain Blank White Diary Page Receipt (No Lines, No Margin) */
+        #receipt-card {
+            position: relative;
+            background: #ffffff;
+            color: #111827;
+            border: 1px solid #d1d5db;
+            border-radius: 10px;
+            padding: 20px 18px;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+            overflow: hidden;
+        }
+
+        .watermark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-24deg);
+            font-size: 17px;
+            font-weight: 700;
+            color: rgba(17, 24, 39, 0.06);
+            white-space: nowrap;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .receipt-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .receipt-header {
+            text-align: center;
+            border-bottom: 1px solid #e5e7eb;
+            padding-bottom: 10px;
+            margin-bottom: 12px;
+        }
+
+        .receipt-header h2 {
+            font-size: 16px;
+            color: #111827;
+            font-weight: 700;
+        }
+
+        .receipt-header p {
+            font-size: 11px;
+            color: #4b5563;
+            margin-top: 2px;
+        }
+
+        .receipt-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 8px 0;
+            border-bottom: 1px solid #f3f4f6;
+            font-size: 13px;
+        }
+
+        .receipt-row span:first-child {
+            color: #4b5563;
+            font-weight: 600;
+        }
+
+        .receipt-row span:last-child {
+            color: #111827;
+            font-weight: 700;
+            text-align: right;
+            word-break: break-all;
+        }
+
+        .scanner-receipt-box {
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid #e5e7eb;
+            text-align: center;
+            display: none;
+        }
+
+        .scanner-receipt-box p {
+            font-size: 11px;
+            color: #374151;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .scanner-receipt-box img {
+            max-width: 140px;
+            max-height: 140px;
+            border-radius: 6px;
+            border: 1px solid #d1d5db;
+            background: #ffffff;
+            padding: 4px;
+        }
+
+        .total-box {
+            margin-top: 14px;
+            padding: 12px;
+            background: #f9fafb;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #d1d5db;
+        }
+
+        .total-box span {
+            font-size: 14px;
+            font-weight: 700;
+            color: #111827;
+        }
+
+        .total-box strong {
+            font-size: 20px;
+            color: #065f46;
+        }
+
+        .receipt-footer {
+            margin-top: 14px;
+            text-align: center;
+            font-size: 10.5px;
+            color: #6b7280;
+        }
+
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .btn-whatsapp {
+            background: #047857;
+            color: #ffffff;
+            border: 1px solid #34d399;
+        }
+
+        .btn-print {
+            background: #072217;
+            color: #a7f3d0;
+            border: 1px solid #10b981;
+        }
+
+        .helper-note {
+            font-size: 11px;
+            color: #86efac;
+            text-align: center;
+            margin-top: 4px;
+        }
+
+        .footer-credit {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 12px;
+            color: #6ee7b7;
+        }
+
+        .footer-credit span {
+            display: block;
+            font-weight: 700;
+            color: #34d399;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h1>OTP Work By Srijan Admin</h1>
+            <p>1 OTP = ₹10 | Fast & Trusted Billing</p>
+        </div>
+
+        <div class="form-group">
+            <label>Aapka Naam (Worker Name)</label>
+            <input type="text" id="workerName" placeholder="Apna naam likhein...">
+        </div>
+
+        <div class="form-group">
+            <label>Kitne Number Diye (Total Numbers)</label>
+            <input type="number" id="totalNumbers" placeholder="Jaise: 5" min="0" oninput="calculateTotal()">
+        </div>
+
+        <div class="form-group">
+            <label>Kitne OTP Diye (Total OTPs)</label>
+            <input type="number" id="totalOtps" placeholder="Jaise: 3" min="0" oninput="calculateTotal()">
+        </div>
+
+        <div class="form-group">
+            <label>Aapki UPI ID (Payment Lene Ke Liye)</label>
+            <input type="text" id="upiId" placeholder="Jaise: naam@okaxis ya number@ybl">
+        </div>
+
+        <div class="form-group">
+            <label>QR Scanner Image Upload Karein (Optional)</label>
+            <div class="file-upload-box">
+                <input type="file" id="scannerInput" accept="image/*" onchange="previewScanner(event)">
+                <div class="preview-wrap" id="scannerPreviewWrap">
+                    <img id="scannerPreviewImg" src="" alt="Scanner Preview">
+                </div>
+            </div>
+        </div>
+
+        <div class="live-calc">
+            <span>Total Payment Banega:</span>
+            <strong id="liveAmount">₹0</strong>
+        </div>
+
+        <button type="button" class="btn btn-generate" onclick="generateBill()">Bill Banayein (Generate Bill)</button>
+
+        <div id="bill-section">
+            <div id="receipt-card">
+                <div class="watermark">OTP WORK BY SRIJAN ADMIN</div>
+                <div class="receipt-content">
+                    <div class="receipt-header">
+                        <h2>OTP Work By Srijan Admin</h2>
+                        <p>Official Payment Receipt</p>
+                    </div>
+
+                    <div class="receipt-row">
+                        <span>Date & Time:</span>
+                        <span id="r-date">--</span>
+                    </div>
+                    <div class="receipt-row">
+                        <span>Worker Name:</span>
+                        <span id="r-name">--</span>
+                    </div>
+                    <div class="receipt-row">
+                        <span>Total Numbers Diye:</span>
+                        <span id="r-numbers">0</span>
+                    </div>
+                    <div class="receipt-row">
+                        <span>Total OTP Diye:</span>
+                        <span id="r-otps">0</span>
+                    </div>
+                    <div class="receipt-row">
+                        <span>Rate Per OTP:</span>
+                        <span>₹10</span>
+                    </div>
+                    <div class="receipt-row">
+                        <span>UPI ID:</span>
+                        <span id="r-upi">Not Provided</span>
+                    </div>
+
+                    <div class="scanner-receipt-box" id="r-scanner-box">
+                        <p>Payment QR Scanner</p>
+                        <img id="r-scanner-img" src="" alt="QR Scanner">
+                    </div>
+
+                    <div class="total-box">
+                        <span>Total Amount:</span>
+                        <strong id="r-total">₹0</strong>
+                    </div>
+
+                    <div class="receipt-footer">
+                        OTP Work By Srijan Admin • Developer by Srijan
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button type="button" class="btn btn-whatsapp" onclick="sendToWhatsapp()">
+                    Admin Ko WhatsApp Par Bhejein
+                </button>
+                <button type="button" class="btn btn-print" onclick="window.print()">
+                    Save / Print Receipt
+                </button>
+                <p class="helper-note">
+                    Receipt ka screenshot lekar WhatsApp par attach kar dein ya Save/Print se PDF save karein.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-credit">
+        <span>OTP Work By Srijan Admin</span>
+        Developer by Srijan
+    </div>
+
+    <script>
+        const RATE_PER_OTP = 10;
+        const ADMIN_WHATSAPP = "918768941128";
+        let uploadedScannerDataUrl = "";
+
+        function previewScanner(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) {
+                uploadedScannerDataUrl = "";
+                document.getElementById('scannerPreviewWrap').style.display = "none";
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                uploadedScannerDataUrl = e.target.result;
+                document.getElementById('scannerPreviewImg').src = uploadedScannerDataUrl;
+                document.getElementById('scannerPreviewWrap').style.display = "block";
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function calculateTotal() {
+            const rawOtps = parseInt(document.getElementById('totalOtps').value, 10);
+            const otps = rawOtps > 0 ? rawOtps : 0;
+            const total = otps * RATE_PER_OTP;
+            document.getElementById('liveAmount').innerText = "₹" + total;
+        }
+
+        function generateBill() {
+            const name = document.getElementById('workerName').value.trim();
+            const rawNumbers = parseInt(document.getElementById('totalNumbers').value, 10);
+            const rawOtps = parseInt(document.getElementById('totalOtps').value, 10);
+            const numbers = rawNumbers > 0 ? rawNumbers : 0;
+            const otps = rawOtps > 0 ? rawOtps : 0;
+            const upi = document.getElementById('upiId').value.trim();
+
+            if (!name) {
+                alert("Kripya pehle apna naam likhein!");
+                return;
+            }
+            if (otps <= 0) {
+                alert("Kripya sahi OTP sankhya likhein!");
+                return;
+            }
+
+            const total = otps * RATE_PER_OTP;
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('en-IN') + " " + now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+
+            document.getElementById('r-date').innerText = dateStr;
+            document.getElementById('r-name').innerText = name;
+            document.getElementById('r-numbers').innerText = numbers;
+            document.getElementById('r-otps').innerText = otps;
+            document.getElementById('r-upi').innerText = upi || "Not Provided";
+            document.getElementById('r-total').innerText = "₹" + total;
+
+            const scannerBox = document.getElementById('r-scanner-box');
+            const scannerImg = document.getElementById('r-scanner-img');
+            if (uploadedScannerDataUrl) {
+                scannerImg.src = uploadedScannerDataUrl;
+                scannerBox.style.display = "block";
+            } else {
+                scannerImg.src = "";
+                scannerBox.style.display = "none";
+            }
+
+            const billSection = document.getElementById('bill-section');
+            billSection.style.display = "block";
+            billSection.scrollIntoView({ behavior: "smooth" });
+        }
+
+        function sendToWhatsapp() {
+            const name = document.getElementById('workerName').value.trim() || "Worker";
+            const rawNumbers = parseInt(document.getElementById('totalNumbers').value, 10);
+            const rawOtps = parseInt(document.getElementById('totalOtps').value, 10);
+            const numbers = rawNumbers > 0 ? rawNumbers : 0;
+            const otps = rawOtps > 0 ? rawOtps : 0;
+            const upi = document.getElementById('upiId').value.trim() || "Not Provided";
+            const total = otps * RATE_PER_OTP;
+
+            const message = `*OTP WORK BY SRIJAN ADMIN*\n` +
+                            `------------------------\n` +
+                            `*Naam:* ${name}\n` +
+                            `*Total Numbers:* ${numbers}\n` +
+                            `*Total OTPs:* ${otps}\n` +
+                            `*UPI ID:* ${upi}\n` +
+                            `*Total Payment:* ₹${total}\n` +
+                            `------------------------\n` +
+                            `_(Receipt ka screenshot attach kar diya hai)_`;
+
+            const whatsappUrl = `https://wa.me/${ADMIN_WHATSAPP}?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+    </script>
+</body>
+</html>
+
